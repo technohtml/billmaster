@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        .icon-style { vertical-align: middle; color: #1976d2; font-size: 28px; margin-right: 5px; }
+        .text-style { vertical-align: middle; font-size: 24px; font-weight: bold; font-family: sans-serif; }
+    </style>
+</head>
+<body>
+
+    <div>
+        <span class="material-symbols-outlined icon-style">receipt_long</span>
+        <span class="text-style">Bill Master</span>
+    </div>
+
+</body>
+</html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  
+  <title>Bill Master Pro | Global Digital Invoice & Order Tracker</title>
+  <meta name="description" content="Create professional PDF invoices and track orders from TikTok, Instagram, and WhatsApp. Bill Master is the easiest digital billing system for shops worldwide.">
+  <meta name="keywords" content="Bill Master, Bill Master App, Free Billing Software, Online Invoice Generator, Digital Receipt Maker, Order Tracker, Shop Manager, Mobile POS">
+  <meta name="author" content="Bill Master Pro">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:title" content="Bill Master Pro - Smart Global Billing">
+  <meta property="og:description" content="Generate bills and manage orders instantly on any device. Free & Offline ready.">
+  <meta property="og:url" content="https://www.billmasterapp.com">
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#075E54">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <style>
+    :root { --primary: #075E54; --secondary: #25D366; --dark: #121b22; --light: #f0f2f5; --accent: #34b7f1; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--light); padding: 10px; color: var(--dark); line-height: 1.4; }
+    .container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 20px; }
+    
+    @media (min-width: 768px) { .container { grid-template-columns: 1.2fr 0.8fr; } }
+
+    .card { background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); overflow: hidden; height: fit-content; border: 1px solid #e0e0e0; }
+    .header { background: var(--primary); color: white; padding: 20px; text-align: center; }
+    .header h3 { font-size: 1.4rem; letter-spacing: 1px; }
+    .section-title { background: #f8f9fa; padding: 10px 15px; font-size: 0.75rem; font-weight: bold; color: #555; text-transform: uppercase; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+    
+    .form-group { padding: 12px 15px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: var(--primary); }
+    input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; transition: 0.3s; }
+    input:focus { border-color: var(--secondary); outline: none; box-shadow: 0 0 5px rgba(37, 211, 102, 0.2); }
+    
+    .item-row { display: grid; grid-template-columns: 2fr 1fr 1fr 40px; gap: 8px; padding: 8px 15px; border-bottom: 1px dashed #eee; }
+    .remove-btn { background: #ff4b4b; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+    .btn { padding: 14px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.2s; margin: 15px; display: block; text-align: center; text-decoration: none; }
+    .btn-add { background: #fff; color: var(--primary); border: 2px dashed var(--primary); width: calc(100% - 30px); }
+    .btn-gen { background: var(--secondary); color: white; width: calc(100% - 30px); font-size: 1.1rem; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+    
+    .order-log { max-height: 800px; overflow-y: auto; }
+    .log-item { padding: 15px; border-bottom: 1px solid #eee; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
+    .log-item:hover { background: #f9f9f9; }
+    .status-badge { font-size: 10px; padding: 3px 8px; border-radius: 20px; color: white; float: right; font-weight: bold; text-transform: uppercase; }
+    .status-confirmed { background: var(--secondary); }
+    .status-pending { background: #ffbc00; }
+    .status-cancelled { background: #ff4b4b; }
+    .delete-log { color: #ff4b4b; font-size: 20px; border: none; background: none; float: right; margin-left: 10px; cursor: pointer; }
+    .source-tag { font-size: 0.7rem; color: #555; background: #e9ecef; padding: 2px 6px; border-radius: 4px; margin-left: 5px; }
+
+    /* Invoice View */
+    #invoice-print { display: none; padding: 35px; background: white; border: 1px solid #ddd; width: 100%; max-width: 550px; margin: 30px auto; border-radius: 8px; }
+    .table-bill { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .table-bill th { background: #f8f9fa; border-bottom: 2px solid #333; padding: 10px; text-align: left; font-size: 0.9rem; }
+    .table-bill td { border-bottom: 1px solid #eee; padding: 10px; text-align: left; font-size: 0.9rem; }
+    
+    .action-row { display: flex; gap: 12px; justify-content: center; margin-top: 25px; }
+    .action-row button { padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; color: white; min-width: 120px; }
+
+    @media print {
+      body * { display: none; }
+      #invoice-print, #invoice-print * { display: block; }
+      #invoice-print { position: absolute; left: 0; top: 0; border: none; width: 100%; margin: 0; padding: 20px; }
+      #action-buttons { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <h3>🚀 BILL MASTER PRO</h3>
+      <p style="font-size: 0.7rem; opacity: 0.9;">www.billmasterapp.com</p>
+    </div>
+    
+    <div class="section-title">Shop Settings ⚙️</div>
+    <div class="form-group">
+      <label>Store Name & Contact</label>
+      <div style="display:flex; gap:10px;">
+        <input type="text" id="shopName" oninput="saveProfile()" placeholder="Shop Name">
+        <input type="text" id="shopPhone" oninput="saveProfile()" placeholder="Phone/WhatsApp">
+      </div>
+    </div>
+    <div class="form-group">
+      <div style="display:flex; gap:10px;">
+        <div style="flex:2;"><label>Address</label><input type="text" id="shopAddr" oninput="saveProfile()" placeholder="City, Country"></div>
+        <div style="flex:1;"><label>Currency</label>
+            <select id="currency" onchange="saveProfile()">
+                <option value="₹">INR (₹)</option>
+                <option value="$">USD ($)</option>
+                <option value="रू">NPR (रू)</option>
+                <option value="AED">AED</option>
+                <option value="£">GBP (£)</option>
+            </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Order Details 🧾</div>
+    <div class="form-group">
+      <div style="display:flex; gap:10px;">
+        <div style="flex:1;"><label>Ref ID</label><input type="text" id="refNo" readonly></div>
+        <div style="flex:1;"><label>Platform</label>
+          <select id="ordSource">
+            <option value="TikTok">TikTok 🎵</option>
+            <option value="Instagram">Instagram 📸</option>
+            <option value="Facebook">Facebook 📘</option>
+            <option value="WhatsApp">WhatsApp 💬</option>
+            <option value="Walk-in">Walk-in 🏪</option>
+          </select>
+        </div>
+        <div style="flex:1;"><label>Status</label>
+          <select id="ordStatus">
+            <option value="Confirmed">Confirmed ✅</option>
+            <option value="Pending">Pending ⏳</option>
+            <option value="Cancelled">Cancelled ❌</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label>Customer Name & Phone</label>
+      <div style="display:flex; gap:10px;">
+        <input type="text" id="cName" placeholder="Client Name">
+        <input type="tel" id="cWA" placeholder="Client WhatsApp">
+      </div>
+    </div>
+
+    <div class="section-title">Billing Items 🛒</div>
+    <div id="itemsContainer"></div>
+    <button class="btn btn-add" onclick="addItem()">+ Add Product Line</button>
+
+    <div class="section-title">Payment info 💰</div>
+    <div class="form-group">
+        <div style="display:flex; gap:10px;">
+            <div style="flex:1;"><label>Advance Received</label><input type="number" id="adv" value="0"></div>
+            <div style="flex:1;"><label>Custom Note</label><input type="text" id="shopPolicy" oninput="saveProfile()" placeholder="e.g. No Refund"></div>
+        </div>
+    </div>
+    
+    <button class="btn btn-gen" onclick="generateAndSave()">SAVE & GENERATE BILL 🚀</button>
+  </div>
+
+  <div class="card order-log">
+    <div class="section-title" style="background: var(--primary); color: white;">Order History 📊</div>
+    <div id="historyList"></div>
+    <button class="btn" onclick="clearLogs()" style="color:red; font-size:0.75rem; width:100%; margin:0; border-radius:0; background:#fff0f0;">Delete All Records</button>
+  </div>
+</div>
+
+<div id="invoice-print">
+  <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:15px; margin-bottom:20px;">
+    <h2 id="p-shopName" style="text-transform:uppercase; margin-bottom:5px;"></h2>
+    <p id="p-shopAddr" style="font-size:0.9rem;"></p>
+    <p style="font-size:0.9rem;">Contact: <span id="p-shopPhone"></span></p>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:20px;">
+    <div>
+      <p style="color:#666; margin-bottom:5px;">BILL TO:</p>
+      <h4 id="p-cName"></h4>
+      <p id="p-cWA"></p>
+    </div>
+    <div style="text-align:right;">
+      <p><b>Ref:</b> <span id="p-ref"></span></p>
+      <p><b>Date:</b> <span id="p-date"></span></p>
+      <p><b>Via:</b> <span id="p-source"></span></p>
+    </div>
+  </div>
+
+  <table class="table-bill">
+    <thead><tr><th>Description</th><th>Qty</th><th>Total</th></tr></thead>
+    <tbody id="p-items"></tbody>
+  </table>
+
+  <div style="text-align:right; margin-top:15px;">
+    <p>Advance Paid: <span class="curr"></span> <span id="p-adv"></span></p>
+    <h3 id="p-bal-row" style="margin-top:10px;">Balance Due: <span class="curr"></span> <span id="p-bal"></span></h3>
+    <h2 id="p-cancel-tag" style="color:red; display:none; border:2px solid red; padding:10px; text-align:center; margin-top:10px;">CANCELLED</h2>
+  </div>
+
+  <div id="p-policy-sec" style="margin-top:30px; padding-top:10px; border-top:1px solid #eee; font-style:italic; font-size:0.8rem;">
+    <p><b>Note:</b> <span id="p-policy"></span></p>
+  </div>
+  
+  <p style="text-align:center; font-size:0.7rem; color:#999; margin-top:40px;">Generated via BillMasterApp.com</p>
+
+  <div class="action-row" id="action-buttons">
+    <button onclick="window.print()" style="background:#000;">Download PDF</button>
+    <button onclick="shareSocial()" style="background:#34b7f1;">Share on WhatsApp</button>
+  </div>
+</div>
+
+<script>
+  let currentInvoiceText = "";
+
+  function saveProfile() {
+    const data = {
+      n: document.getElementById('shopName').value,
+      a: document.getElementById('shopAddr').value,
+      ph: document.getElementById('shopPhone').value,
+      cur: document.getElementById('currency').value,
+      pol: document.getElementById('shopPolicy').value
+    };
+    localStorage.setItem('BillMasterProfile', JSON.stringify(data));
+  }
+
+  function loadProfile() {
+    const saved = JSON.parse(localStorage.getItem('BillMasterProfile') || '{}');
+    document.getElementById('shopName').value = saved.n || '';
+    document.getElementById('shopAddr').value = saved.a || '';
+    document.getElementById('shopPhone').value = saved.ph || '';
+    document.getElementById('currency').value = saved.cur || '₹';
+    document.getElementById('shopPolicy').value = saved.pol || '';
+    resetForm();
+    renderHistory();
+  }
+
+  function addItem(val = {n:'', q:1, p:''}) {
+    const div = document.createElement('div');
+    div.className = 'item-row';
+    div.innerHTML = `
+      <input type="text" class="in" value="${val.n}" placeholder="Item Name">
+      <input type="number" class="iq" value="${val.q}" placeholder="Qty">
+      <input type="number" class="ip" value="${val.p}" placeholder="Price">
+      <button class="remove-btn" onclick="this.parentElement.remove()">×</button>`;
+    document.getElementById('itemsContainer').appendChild(div);
+  }
+
+  function resetForm() {
+    document.getElementById('refNo').value = 'BM-' + Date.now().toString().slice(-6);
+    document.getElementById('cName').value = ''; 
+    document.getElementById('cWA').value = '';
+    document.getElementById('adv').value = 0;
+    document.getElementById('itemsContainer').innerHTML = '';
+    addItem();
+  }
+
+  function generateAndSave() {
+    const items = []; let total = 0; let itemsListTxt = "";
+    const cur = document.getElementById('currency').value;
+
+    document.querySelectorAll('.item-row').forEach(row => {
+      const n = row.querySelector('.in').value, q = row.querySelector('.iq').value, p = row.querySelector('.ip').value;
+      if(n) { 
+        let lineTotal = q * p;
+        total += lineTotal;
+        items.push({n, q, p});
+        itemsListTxt += `🔹 ${n} (${q} x ${p}) = ${cur}${lineTotal}\n`;
+      }
+    });
+
+    const ref = document.getElementById('refNo').value;
+    const status = document.getElementById('ordStatus').value;
+    const source = document.getElementById('ordSource').value;
+    const adv = parseFloat(document.getElementById('adv').value) || 0;
+    const bal = total - adv;
+
+    const order = { ref, status, source, cust: document.getElementById('cName').value || 'Customer', wa: document.getElementById('cWA').value, items, total, adv, bal, cur, date: new Date().toLocaleDateString() };
+
+    let history = JSON.parse(localStorage.getItem('BillMasterHistory') || '[]');
+    const idx = history.findIndex(o => o.ref === ref);
+    if(idx > -1) history[idx] = order; else history.unshift(order);
+    localStorage.setItem('BillMasterHistory', JSON.stringify(history));
+    
+    renderHistory();
+    showInvoice(order);
+  }
+
+  function showInvoice(o) {
+    document.getElementById('p-shopName').innerText = document.getElementById('shopName').value;
+    document.getElementById('p-shopAddr').innerText = document.getElementById('shopAddr').value;
+    document.getElementById('p-shopPhone').innerText = document.getElementById('shopPhone').value;
+    document.getElementById('p-cName').innerText = o.cust;
+    document.getElementById('p-cWA').innerText = o.wa ? "WhatsApp: " + o.wa : "";
+    document.getElementById('p-ref').innerText = o.ref;
+    document.getElementById('p-date').innerText = o.date;
+    document.getElementById('p-source').innerText = o.source;
+    document.getElementById('p-adv').innerText = o.adv;
+    document.getElementById('p-bal').innerText = o.bal.toFixed(2);
+    document.querySelectorAll('.curr').forEach(el => el.innerText = o.cur);
+
+    let html = ""; o.items.forEach(i => html += `<tr><td>${i.n}</td><td>${i.q}</td><td>${o.cur}${i.q*i.p}</td></tr>`);
+    document.getElementById('p-items').innerHTML = html;
+
+    const isCancel = o.status === 'Cancelled';
+    document.getElementById('p-cancel-tag').style.display = isCancel ? 'block' : 'none';
+    document.getElementById('p-bal-row').style.display = isCancel ? 'none' : 'block';
+    
+    // Formatting WhatsApp Message
+    currentInvoiceText = `🧾 *BILL MASTER INVOICE*\n---------------------------\n🏪 *${document.getElementById('shopName').value.toUpperCase()}*\n🆔 Ref: ${o.ref}\n📅 Date: ${o.date}\n👤 Client: ${o.cust}\n---------------------------\n${o.items.map(i=>`• ${i.n} x${i.q} = ${o.cur}${i.q*i.p}`).join('\n')}\n---------------------------\n💰 Total: ${o.cur}${o.total}\n💳 Paid: ${o.cur}${o.adv}\n🔥 *Balance: ${o.cur}${o.bal}*\n---------------------------\n🙏 Thank you for your business!\n🌐 www.billmasterapp.com`;
+
+    document.getElementById('invoice-print').style.display = 'block';
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+
+  function renderHistory() {
+    const history = JSON.parse(localStorage.getItem('BillMasterHistory') || '[]');
+    let html = "";
+    history.forEach(o => {
+      html += `<div class="log-item" onclick='loadOrder("${o.ref}")'>
+        <button class="delete-log" onclick="event.stopPropagation(); deleteOrder('${o.ref}')">×</button>
+        <span class="status-badge status-${o.status.toLowerCase()}">${o.status}</span>
+        <b>${o.ref}</b> <span class="source-tag">${o.source}</span><br>
+        👤 ${o.cust} | ${o.cur}${o.bal} <br>
+        <small>${o.date}</small>
+      </div>`;
+    });
+    document.getElementById('historyList').innerHTML = html || "<p style='padding:20px; font-size:0.8rem; color:#999;'>No records found.</p>";
+  }
+
+  function loadOrder(ref) {
+    const history = JSON.parse(localStorage.getItem('BillMasterHistory') || '[]');
+    const o = history.find(ord => ord.ref === ref);
+    if(o) {
+      document.getElementById('refNo').value = o.ref;
+      document.getElementById('ordStatus').value = o.status;
+      document.getElementById('ordSource').value = o.source;
+      document.getElementById('cName').value = o.cust;
+      document.getElementById('cWA').value = o.wa || '';
+      document.getElementById('adv').value = o.adv;
+      document.getElementById('currency').value = o.cur || '₹';
+      document.getElementById('itemsContainer').innerHTML = '';
+      o.items.forEach(i => addItem(i));
+      window.scrollTo(0,0);
+    }
+  }
+
+  function deleteOrder(ref) {
+    if(confirm("Permanently delete this record?")) {
+      let history = JSON.parse(localStorage.getItem('BillMasterHistory') || '[]');
+      history = history.filter(o => o.ref !== ref);
+      localStorage.setItem('BillMasterHistory', JSON.stringify(history));
+      renderHistory();
+    }
+  }
+
+  function shareSocial() {
+    if (navigator.share) {
+      navigator.share({ title: 'Bill Master Invoice', text: currentInvoiceText });
+    } else {
+      navigator.clipboard.writeText(currentInvoiceText);
+      alert("Bill details copied! Paste it on WhatsApp/TikTok.");
+    }
+  }
+
+  function clearLogs() { if(confirm("Are you sure you want to delete all history?")) { localStorage.removeItem('BillMasterHistory'); renderHistory(); } }
+
+  loadProfile();
+</script>
+</body>
+</html>
